@@ -1,0 +1,24 @@
+seed: 42
+data_dir: data
+artifact_dir: artifacts
+save_artifacts: true
+eval_k: 50
+
+generators:
+  popularity: {recent_fraction: 0.05}
+  itemknn: {neighbours: 100, shrink: 10, half_life: 20}
+  ease: {l2: 500}
+  sasrec: {max_len: 200, dim: 64, layers: 2, heads: 2, dropout: 0.2, epochs: 60, batch_size: 128, lr: 0.001, patience: 5}
+
+candidates:            # top-k each generator contributes to the candidate pool
+  popularity: {k: 50}
+  itemknn: {k: 100}
+  ease: {k: 100}
+  sasrec: {k: 100}
+
+sasrec_es_users: 1000  # users whose validation item drives SASRec early stopping
+
+ranker:
+  learning_rate: 0.05
+  num_leaves: 63
+time_aware_item_stats: true

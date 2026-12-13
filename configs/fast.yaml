@@ -1,0 +1,16 @@
+# Quick smoke run without the neural generator (~1 minute on a laptop CPU).
+seed: 42
+data_dir: data
+artifact_dir: artifacts
+save_artifacts: false
+eval_k: 50
+generators:
+  popularity: {recent_fraction: 0.05}
+  itemknn: {neighbours: 100, shrink: 10, half_life: 20}
+  ease: {l2: 500}
+candidates:
+  popularity: {k: 50}
+  itemknn: {k: 100}
+  ease: {k: 100}
+ranker: {learning_rate: 0.05, num_leaves: 63}
+time_aware_item_stats: true
